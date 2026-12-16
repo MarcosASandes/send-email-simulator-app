@@ -1,0 +1,242 @@
+:root {
+  --deep-sapphire: #13285a;
+  --cream-white: #ece6dc;
+  --vivid-orange: #ff5a12;
+  --vivid-orange-hover: #d84d11;
+  --light-gray: #ccc;
+  --light-blue: #c9ccd4;
+  --deep-gray: #6b7280;
+  --red-error: #a32727;
+
+  --border-radius-25: 25px;
+  --border-radius-8: 8px;
+}
+
+* {
+  padding: 0;
+  margin: 0;
+  box-sizing: border-box;
+  font-family: Montserrat;
+}
+
+body {
+  width: 100vw;
+  height: 100dvh;
+  background-image: linear-gradient(
+    90deg,
+    var(--deep-sapphire),
+    #0f214d,
+    #0c1e4d,
+    #0f214d,
+    #0c1e4d,
+    var(--deep-sapphire)
+  );
+}
+
+.wrapper {
+  margin-inline: auto;
+  padding-inline: 20px;
+  max-width: 900px;
+  height: inherit;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+.content {
+  width: 100%;
+  background-color: var(--cream-white);
+  border-radius: var(--border-radius-25);
+  padding: 30px;
+  display: flex;
+  flex-direction: column;
+  gap: 25px;
+}
+
+.content__form {
+  width: inherit;
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+}
+
+.content__form__title {
+  font-size: 1.7em;
+  color: var(--deep-sapphire);
+}
+
+.content__form__title span {
+  color: var(--vivid-orange);
+  font-style: italic;
+  position: relative;
+}
+
+.content__form__title span::after {
+  content: "";
+  height: 2px;
+  width: 100%;
+  display: inline-block;
+  background-color: var(--vivid-orange);
+  position: absolute;
+  bottom: 0;
+  left: 0;
+}
+
+.content__form__group {
+  position: relative;
+  margin: 20px 0;
+  width: 100%;
+}
+
+.content__form__group input,
+.content__form__group textarea {
+  width: 100%;
+  padding: 20px 12px 6px;
+  font-size: 16px;
+  border: 1px solid var(--light-gray);
+  border-radius: var(--border-radius-8);
+  outline: none;
+  background-color: #fff;
+  font-family: inherit;
+  transition: border-color 0.2s ease;
+}
+
+.content__form__group textarea {
+  resize: none;
+}
+
+.content__form__group input:focus,
+.content__form__group textarea:focus {
+  border-color: var(--vivid-orange);
+}
+
+.content__form__group label {
+  position: absolute;
+  left: 12px;
+  top: 50%;
+  transform: translateY(-50%);
+  color: var(--deep-gray);
+  font-size: 16px;
+  pointer-events: none;
+  transition: all 0.2s ease;
+}
+
+.content__form__group textarea + label {
+  position: absolute;
+  left: 12px;
+  top: 16px;
+  transform: translateY(0);
+  color: var(--deep-gray);
+  font-size: 16px;
+  pointer-events: none;
+  transition: all 0.2s ease;
+}
+
+.content__form__group input:focus + label,
+.content__form__group input:not(:placeholder-shown) + label,
+.content__form__group textarea:focus + label,
+.content__form__group textarea:not(:placeholder-shown) + label {
+  top: 6px;
+  transform: translateY(0);
+  font-size: 11px;
+  color: var(--vivid-orange);
+  font-weight: 600;
+}
+
+.content__form__cta {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.button {
+  width: 100%;
+  padding: 10px 20px;
+  font-weight: bold;
+  letter-spacing: 1px;
+  border-radius: var(--border-radius-8);
+  border: 1px solid var(--light-gray);
+  cursor: pointer;
+  transition: all 0.5s;
+}
+
+.button:disabled{
+  opacity: .5;
+  cursor: not-allowed;
+}
+
+.content__form__cta__submit{
+    color: var(--cream-white);
+    background-color: var(--vivid-orange);
+}
+
+.content__form__cta__submit:hover{
+    background-color: var(--vivid-orange-hover);
+}
+
+.content__form__cta__reset{
+    background-color: #fff;
+    border: 1px solid var(--deep-sapphire);
+    color: var(--deep-sapphire);
+}
+
+.content__form__cta__reset:hover{
+    background-color: var(--light-blue);
+}
+
+.content__form__group__error{
+  font-size: 0.9em;
+  background-color: var(--red-error);
+  color: var(--cream-white);
+  padding: 5px;
+  border-radius: var(--border-radius-25);
+  text-align: center;
+  display: none;
+  animation-name: showElement;
+  animation-duration: 0.5s;
+}
+
+.response{
+  display: none;
+  justify-content: center;
+  align-items: center;
+  gap: 20px;
+}
+
+.spinner{
+  display: none;
+}
+
+.response__message{
+  font-size: 0.8em;
+  color: var(--deep-sapphire);
+  font-weight: bold;
+}
+
+@keyframes showElement {
+  0%{
+    transform: scale(0);
+    opacity: 0;
+  }
+  50%{
+    transform: scale(1.05);
+    opacity: .5;
+  }
+  100%{
+    transform: scale(1);
+    opacity: 1;
+  }
+}
+
+@media (min-width: 1200px) {
+  .content__form__title {
+    font-size: 2.7em;
+    color: var(--deep-sapphire);
+    text-align: end;
+  }
+
+  .content__form__cta {
+    flex-direction: row;
+  }
+}

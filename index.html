@@ -1,0 +1,93 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Email Simulator</title>
+    <link rel="stylesheet" href="styles/styles.css" />
+    <link rel="stylesheet" href="styles/spinner.css" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Montserrat:ital,wght@0,100..900;1,100..900&family=Poppins:ital,wght@0,100;0,200;0,300;0,400;0,500;0,600;0,700;0,800;0,900;1,100;1,200;1,300;1,400;1,500;1,600;1,700;1,800;1,900&display=swap"
+      rel="stylesheet"
+    />
+  </head>
+  <body>
+    <div class="wrapper">
+      <section class="content">
+        <form class="content__form form" action="">
+          <h1 class="content__form__title">
+            Envía un mail <span>al instante</span>
+          </h1>
+
+          <div class="content__form__group__container">
+            <div class="content__form__group__block">
+              <div class="content__form__group">
+                <input type="email" id="txtEmail" placeholder=" " required />
+                <label for="txtEmail">Email</label>
+              </div>
+              <p class="content__form__group__error error--email"></p>
+            </div>
+
+            <div class="content__form__group__block">
+              <div class="content__form__group">
+                <input type="email" id="txtEmailCC" placeholder=" "/>
+                <label for="txtEmailCC">CC</label>
+              </div>
+              <p class="content__form__group__error error--emailCC"></p>
+            </div>
+
+            <div class="content__form__group__block">
+              <div class="content__form__group">
+                <input type="text" id="txtSubject" placeholder=" " required />
+                <label for="txtSubject">Asunto</label>
+              </div>
+              <p class="content__form__group__error error--subject"></p>
+            </div>
+
+            <div class="content__form__group__block">
+              <div class="content__form__group">
+                <textarea
+                  id="txtMessage"
+                  rows="6"
+                  placeholder=" "
+                  required
+                ></textarea>
+                <label for="txtMessage">Escribe tu mensaje</label>
+                <p class="content__form__group__error error--message"></p>
+              </div>
+            </div>
+          </div>
+
+          <div class="content__form__cta">
+            <input
+              class="content__form__cta__submit button"
+              type="submit"
+              value="Enviar"
+              disabled
+            />
+            <button class="content__form__cta__reset button">Resetear</button>
+          </div>
+        </form>
+
+        <!-- SPINNER DE SPINKIT -->
+        <div class="response">
+          <div class="spinner">
+            <div class="sk-chase">
+              <div class="sk-chase-dot"></div>
+              <div class="sk-chase-dot"></div>
+              <div class="sk-chase-dot"></div>
+              <div class="sk-chase-dot"></div>
+              <div class="sk-chase-dot"></div>
+              <div class="sk-chase-dot"></div>
+            </div>
+          </div>
+          <p class="response__message"></p>
+        </div>
+      </section>
+    </div>
+
+    <script src="./js/app.js"></script>
+  </body>
+</html>
